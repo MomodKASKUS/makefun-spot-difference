@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Scenes — Spot the Difference</title>
+<meta name="description" content="Two near-identical pictures side by side: ring the eight details that changed in the twin, across a harbor at dawn, a lantern market and a windmill meadow.">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 0%, #24405f 0%, #101d30 70%);
+  }
+  body { display: grid; place-items: center; }
+  #game {
+    display: block; touch-action: none; cursor: crosshair;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="840"
+  aria-label="Twin Scenes, a spot-the-difference game. Two near-identical pictures sit side by side; click either picture where they differ, or move the ring with the arrow keys and press Enter. H for a hint, R to restart, P to pause, 1 to 3 to change scene."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript><p style="color:#fdf6ec;font-family:sans-serif">Twin Scenes needs JavaScript to draw its two pictures.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
